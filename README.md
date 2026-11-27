@@ -61,3 +61,9 @@ Chaos Mesh and Litmus provide actual experiment orchestration and infrastructure
 
 ### Safety and evidence requirements
 Preserve incident source dates and evidence status, separate reported causes from independently confirmed causes, and do not generalize one outage into universal controls. Any future experiment must require target authorization, bounded duration, rate limits, stop conditions and rollback. This is a learning-workflow comparison, not a resilience certification.
+
+---
+
+## Repository navigation
+
+[Alphabetical file index](FILE_INDEX.md)
