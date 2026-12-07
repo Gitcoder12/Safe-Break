@@ -1,5 +1,24 @@
 # Safe-Break
 
+<!-- BOOK-NAV-START -->
+## Contents
+
+| Chapter | Type |
+|---|---|
+| 01 · [MVP: incident casebook](#mvp-incident-casebook) | Chapter |
+| 02 · [Microsoft 365 / Outlook incident (12–13 November 2026)](#microsoft-365-outlook-incident-1213-november-2026) | Chapter |
+| 03 · [Resilience controls](#resilience-controls) | Chapter |
+| 04 · [Safety boundary](#safety-boundary) | Chapter |
+| 05 · [Examples Used](#examples-used) | Chapter |
+| 06 · [Comparison with Existing Open-Source Projects](#comparison-with-existing-open-source-projects) | Chapter |
+| 07 · [Where Safe-Break is different](#where-safe-break-is-different) | Section |
+| 08 · [Where established projects are stronger](#where-established-projects-are-stronger) | Section |
+| 09 · [Safety and evidence requirements](#safety-and-evidence-requirements) | Section |
+<!-- BOOK-NAV-END -->
+
+---
+
+
 **Purpose:** turn real service incidents and controlled failure experiments into reusable resilience improvements.
 
 Safe-Break is not an internet-wide attack tool. It is an engineering learning system for authorized staging environments, local test services and sourced incident records.
@@ -62,8 +81,3 @@ Chaos Mesh and Litmus provide actual experiment orchestration and infrastructure
 ### Safety and evidence requirements
 Preserve incident source dates and evidence status, separate reported causes from independently confirmed causes, and do not generalize one outage into universal controls. Any future experiment must require target authorization, bounded duration, rate limits, stop conditions and rollback. This is a learning-workflow comparison, not a resilience certification.
 
----
-
-## Repository navigation
-
-[Alphabetical file index](FILE_INDEX.md)
