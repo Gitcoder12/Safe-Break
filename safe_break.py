@@ -78,6 +78,8 @@ def load_casebook(path: Path = DEFAULT_CASEBOOK) -> dict[str, Any]:
             raise ValueError(f"{incident_id}: services must be a non-empty array")
         if not isinstance(incident["failure_modes"], list):
             raise ValueError(f"{incident_id}: failure_modes must be an array")
+        if not all(isinstance(mode, str) and mode for mode in incident["failure_modes"]):
+            raise ValueError(f"{incident_id}: failure_modes must contain non-empty strings")
         unknown_modes = set(incident["failure_modes"]) - CONTROL_LIBRARY.keys()
         if unknown_modes:
             raise ValueError(
@@ -99,6 +101,8 @@ def recommend_controls(incident: dict[str, Any]) -> dict[str, list[str]]:
     modes = incident.get("failure_modes")
     if not isinstance(modes, list):
         raise ValueError("incident failure_modes must be a list")
+    if not all(isinstance(mode, str) and mode for mode in modes):
+        raise ValueError("incident failure_modes must contain non-empty strings")
     unknown = set(modes) - CONTROL_LIBRARY.keys()
     if unknown:
         raise ValueError(f"unknown failure modes: {', '.join(sorted(unknown))}")
