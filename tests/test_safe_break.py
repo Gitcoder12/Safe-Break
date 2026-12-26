@@ -51,3 +51,20 @@ def test_source_url_is_required(tmp_path):
 
     with pytest.raises(ValueError, match="HTTP"):
         load_casebook(path)
+
+
+@pytest.mark.parametrize("failure_modes", [[{}], [[]], [None], [""]])
+def test_casebook_rejects_malformed_failure_mode_values(tmp_path, failure_modes):
+    source = load_casebook()
+    source["incidents"][0]["failure_modes"] = failure_modes
+    path = tmp_path / "malformed-modes.json"
+    path.write_text(json.dumps(source), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="failure_modes must contain non-empty strings"):
+        load_casebook(path)
+
+
+@pytest.mark.parametrize("failure_modes", [[{}], [[]], [None], [""]])
+def test_control_recommendations_reject_malformed_failure_modes(failure_modes):
+    with pytest.raises(ValueError, match="failure_modes must contain non-empty strings"):
+        recommend_controls({"failure_modes": failure_modes})
